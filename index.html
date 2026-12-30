@@ -32,43 +32,21 @@ Terima kasih banyak, kak. Semoga harinya menyenangkan! 🙏
 <!-- ================= BATAS: di bawah ini tidak perlu diubah ================= -->
 
 <style>
-* { box-sizing: border-box; }
-body { margin:0; min-height:100vh; font:14px/1.6 "Segoe UI", system-ui, sans-serif; color:#eef0f7;
-  background:radial-gradient(circle at 15% 0%, #2a2350 0, transparent 55%), radial-gradient(circle at 100% 20%, #123a4a 0, transparent 45%), #0f1020; background-attachment:fixed; }
-.wadah { max-width:800px; margin:0 auto; padding:0 16px 80px; }
-header { position:sticky; top:0; z-index:1; padding:20px 0 12px; background:#14142a; box-shadow:0 0 0 100vmax #14142a; clip-path:inset(0 -100vmax); }
-h1 { margin:0; font-size:22px; letter-spacing:-.02em; }
-h1 small { margin-left:8px; font-size:13px; font-weight:400; color:#8b8fa8; }
-article { margin-top:12px; padding:16px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.08); border-radius:16px; cursor:pointer; transition:.18s; }
-article:hover { transform:translateY(-2px); border-color:#8b7cf6; background:rgba(139,124,246,.09); }
-article.sudah { border-color:#34d399; }
-.atas { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; }
-h2 { margin:0; font-size:15px; overflow-wrap:anywhere; }
-button { flex:none; min-width:100px; padding:7px 16px; font:600 13px "Segoe UI", system-ui, sans-serif; color:#fff; background:linear-gradient(135deg,#8b7cf6,#6366f1); border:0; border-radius:99px; cursor:pointer; }
-.sudah button { background:#10b981; }
-p { margin:0; color:#a9adc6; white-space:pre-wrap; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-main { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
-article { margin-top:0; min-width:0; display:flex; flex-direction:column; }
-.atas { margin-bottom:8px; }
-p { margin-bottom:12px; }
-button { width:100%; }
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.6 "Segoe UI", system-ui, sans-serif; background:#1f2023; color:#d6d6d6; }
+.wadah { max-width:800px; margin:0 auto; padding:20px 16px 60px; }
+h1 { margin:0; font-size:20px; font-weight:600; }
+h1 small { margin-left:8px; font-size:13px; font-weight:400; color:#8a8c91; }
+main { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+article { display:flex; flex-direction:column; min-width:0; padding:14px; background:#292a2e; border:1px solid #36373c; border-radius:10px; cursor:pointer; }
+article:hover { border-color:#55575e; }
 .atas { display:contents; }
-h2 { order:1; margin-bottom:8px; }
-p { order:2; }
-button { order:3; margin-top:auto; }
-#latar, #video { position:fixed; inset:0; width:100%; height:100%; z-index:-1; object-fit:cover; }
-header { background:rgba(20,16,44,.6); box-shadow:0 0 0 100vmax rgba(20,16,44,.6); backdrop-filter:blur(8px); }
-h1 { text-shadow:0 0 16px #ff8fc7; }
-h1 small { color:#d5cdee; }
-article { background:rgba(24,20,52,.68); border-color:rgba(255,190,225,.22); backdrop-filter:blur(6px); }
-article:hover { background:rgba(60,40,96,.82); border-color:#ff9ccf; box-shadow:0 8px 28px rgba(255,120,190,.3); }
-article.sudah { border-color:#34d399; }
-p { color:#d5d2ea; }
-button { background:linear-gradient(135deg,#ff7eb9,#8b7cf6); }
+h2 { order:1; margin:0 0 6px; font-size:14px; overflow-wrap:anywhere; }
+p { order:2; margin:0 0 12px; color:#a6a8ad; white-space:pre-wrap; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+button { order:3; margin-top:auto; padding:7px; font:inherit; color:#d6d6d6; background:#3a3c42; border:0; border-radius:8px; cursor:pointer; }
+article:hover button { background:#45474e; }
+article.sudah button { background:#3f6b52; }
 </style>
-
-<canvas id="latar"></canvas>
-<video id="video" src="backback.mp4" autoplay muted loop playsinline hidden></video>
 
 <div class="wadah">
   <header>
@@ -102,80 +80,5 @@ for (const b of blok) {
 }
 </script>
 
-<script>
-// Pakai video sendiri: taruh file bernama latar.mp4 di folder yang sama.
-const video = document.getElementById("video");
-const kanvas = document.getElementById("latar");
-video.oncanplay = () => { video.hidden = false; kanvas.hidden = true; };
-
-const x = kanvas.getContext("2d");
-const acak = (a, b) => a + Math.random() * (b - a);
-let L, T, bintang, kelopak;
-
-function ukur() {
-  L = kanvas.width = innerWidth;
-  T = kanvas.height = innerHeight;
-  bintang = Array.from({ length: 110 }, () => ({ x: acak(0, L), y: acak(0, T * .75), r: acak(.4, 1.6), f: acak(0, 6) }));
-  kelopak = Array.from({ length: 45 }, () => ({ x: acak(0, L), y: acak(-T, T), r: acak(4, 9), v: acak(.5, 1.4), f: acak(0, 6) }));
-}
-
-function lingkar(cx, cy, r, warna) {
-  x.fillStyle = warna; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
-}
-
-function bukit(tinggi, lebar, warna) {
-  x.fillStyle = warna; x.beginPath(); x.moveTo(0, T);
-  for (let i = 0; i <= L + 10; i += 10) x.lineTo(i, T - tinggi - Math.sin(i / lebar) * 28);
-  x.lineTo(L, T); x.fill();
-}
-
-function gambar(ms) {
-  if (kanvas.hidden) return;
-  const s = ms / 1000;
-  const langit = x.createLinearGradient(0, 0, 0, T);
-  langit.addColorStop(0, "#14102c");
-  langit.addColorStop(.55, "#4a2a6e");
-  langit.addColorStop(1, "#f08aa8");
-  x.fillStyle = langit; x.fillRect(0, 0, L, T);
-
-  for (const b of bintang) lingkar(b.x, b.y, b.r, `rgba(255,255,255,${.55 + .45 * Math.sin(s * 2 + b.f)})`);
-
-  // bulan
-  x.shadowColor = "#ffe9c4"; x.shadowBlur = 60;
-  lingkar(L * .8, T * .24, 48, "#fff1d6");
-  x.shadowBlur = 0;
-
-  // bintang jatuh tiap 7 detik
-  const j = (s % 7) / 1.2;
-  if (j < 1) {
-    const jx = L * (.9 - j * .7), jy = T * (.05 + j * .3);
-    x.strokeStyle = `rgba(255,255,255,${1 - j})`; x.lineWidth = 2;
-    x.beginPath(); x.moveTo(jx, jy); x.lineTo(jx + 70, jy - 30); x.stroke();
-  }
-
-  bukit(120, 110, "#3b2259");
-  bukit(60, 75, "#1d1238");
-
-  // gerbang torii
-  const gx = L * .18, gy = T - 70;
-  x.fillStyle = "#12091f";
-  x.fillRect(gx - 34, gy - 80, 9, 100); x.fillRect(gx + 25, gy - 80, 9, 100);
-  x.fillRect(gx - 44, gy - 62, 88, 7); x.fillRect(gx - 55, gy - 84, 110, 10);
-
-  // kelopak sakura
-  for (const k of kelopak) {
-    k.y += k.v; k.x += Math.sin(s + k.f) * .6 + .3;
-    if (k.y > T + 10) { k.y = -10; k.x = acak(0, L); }
-    if (k.x > L + 10) k.x = -10;
-    x.fillStyle = "rgba(255,183,213,.85)"; x.beginPath();
-    x.ellipse(k.x, k.y, k.r, k.r * .55, s + k.f, 0, 7); x.fill();
-  }
-  requestAnimationFrame(gambar);
-}
-
-addEventListener("resize", ukur);
-ukur();
-requestAnimationFrame(gambar);
-</script>
 </body>
 </html>
