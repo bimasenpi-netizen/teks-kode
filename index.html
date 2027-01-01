@@ -170,7 +170,21 @@ Jangan lupa ganti sandi akun kamu demi keamanan
 
 Kasih rating ⭐⭐⭐⭐⭐ biar kami makin semangat
 </script>
+     
+          <script type="text/teks" data-judul="">
+Semua joki sudah selesai
+Pesanan joki : Mastery, Sea Leveling, Raid
+Mohon konfirmasinya kalau sudah dicek.
 
+disini untuk konfirmasi nya:
+https://itemku.com/riwayat-pembelian?tab=2&orderHistoryType=1&feature=0
+
+📌 NOTE :
+Jangan lupa ganti sandi akun kamu demi keamanan
+
+Kasih rating ⭐⭐⭐⭐⭐ biar kami makin semangat
+</script>
+     
           <script type="text/teks" data-judul="Info Male/Sword">
 UNTUK MALE/SWORD WAJIB BACA
 1x Order = 50LV
@@ -187,9 +201,7 @@ NextGamePC Store
 https://www.itemku.com/id/t/nextgamepc-store?search_keyword=nextgame
 </script>
 
-          <script type="text/teks" data-judul="">
 
-</script>
 
           <script type="text/teks" data-judul="">
 
@@ -200,10 +212,10 @@ https://www.itemku.com/id/t/nextgamepc-store?search_keyword=nextgame
 <style>
 * { box-sizing:border-box; }
 body { margin:0; font:14px/1.6 "Segoe UI", system-ui, sans-serif; background:#1f2023; color:#d6d6d6; }
-.wadah { max-width:800px; margin:0 auto; padding:20px 16px 60px; }
+.wadah { max-width:1300px; margin:0 auto; padding:20px 16px 60px; }
 h1 { margin:0; font-size:20px; font-weight:600; }
 h1 small { margin-left:8px; font-size:13px; font-weight:400; color:#8a8c91; }
-main { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+main { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin-top:16px; }
 article { display:flex; flex-direction:column; min-width:0; padding:14px; background:#292a2e; border:1px solid #36373c; border-radius:10px; cursor:pointer; }
 article:hover { border-color:#55575e; }
 .atas { display:contents; }
@@ -218,6 +230,7 @@ article { background:rgba(24,36,48,.82); border-color:rgba(190,220,230,.14); }
 article:hover { border-color:rgba(160,210,200,.45); }
 button { background:#2f4a57; }
 article:hover button { background:#3a5b69; }
+@media (max-width:800px) { main { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 </style>
 
 <canvas id="latar"></canvas>
@@ -231,7 +244,7 @@ article:hover button { background:#3a5b69; }
 
 <script>
 const daftar = document.getElementById("daftar");
-const blok = document.querySelectorAll('script[type="text/teks"]');
+const blok = [...document.querySelectorAll('script[type="text/teks"]')].filter((b) => b.textContent.trim());  // blok kosong dilewati
 document.getElementById("jumlah").textContent = blok.length + " teks";
 
 for (const b of blok) {
